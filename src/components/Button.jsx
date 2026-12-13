@@ -1,29 +1,87 @@
-export default function Button({ children, href, variant = 'primary', onClick, type = 'button', className = '' }) {
-  const base =
-    'inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
+import { Link } from '../lib/router'
 
-  const variants = {
-    primary:
-      'bg-accent text-white shadow-lg shadow-accent/25 hover:bg-accent-light hover:shadow-accent/40 hover:-translate-y-0.5',
-    secondary:
-      'border border-border bg-surface-card/50 text-text-primary hover:border-accent/50 hover:bg-surface-card hover:-translate-y-0.5',
-    ghost:
-      'text-accent-light hover:text-accent hover:bg-accent/10',
-  }
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200'
 
+const variants = {
+  primary: 'bg-accent-strong text-white hover:bg-accent',
+  secondary:
+    'border border-border-strong bg-surface-card text-text-primary hover:border-accent-light hover:text-white',
+  ghost: 'text-accent-light hover:text-white',
+}
+
+/**
+ * Button / link.
+ *  - `to`   internal route (client-side navigation)
+ *  - `href` external URL or mailto: (external http(s) URLs open in a new tab)
+ *  - neither → <button>
+ */
+export default function Button({
+  children,
+  to,
+  href,
+  variant = 'primary',
+  onClick,
+  type = 'button',
+  className = '',
+  ...rest
+}) {
   const classes = `${base} ${variants[variant]} ${className}`
 
-  if (href) {
+  if (to) {
     return (
-      <a href={href} className={classes}>
+      <Link to={to} className={classes} onClick={onClick} {...rest}>
+        {children}
+      </Link>
+    )
+  }
+
+  if (href) {
+    const external = /^https?:/.test(href)
+    return (
+      <a
+        href={href}
+        className={classes}
+        onClick={onClick}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...rest}
+      >
         {children}
       </a>
     )
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes} {...rest}>
       {children}
     </button>
+  )
+}
+
+export function ArrowLink({ to, href, children, className = '' }) {
+  const classes = `inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light transition-colors hover:text-white ${className}`
+  const content = (
+    <>
+      {children}
+      <span aria-hidden="true">&rarr;</span>
+    </>
+  )
+  if (to) {
+    return (
+      <Link to={to} className={classes}>
+        {content}
+      </Link>
+    )
+  }
+  const external = /^https?:/.test(href)
+  return (
+    <a
+      href={href}
+      className={classes}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      {content}
+      {external && <span className="sr-only">(opens in a new tab)</span>}
+    </a>
   )
 }

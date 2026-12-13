@@ -29,9 +29,7 @@ export const contactInfo = {
   linkedin: 'https://www.linkedin.com/in/shuchismitasahu/',
   linkedinLabel: 'Shuchismita Sahu',
   github: 'https://github.com/abhigyaailab',
-  // OWNER ACTION: add a YouTube channel URL here to show it in the contact
-  // section and footer. Left empty because none is configured today.
-  youtube: '',
+  youtube: 'https://www.youtube.com/@suchismita-abhigyaailab',
 }
 
 /** Enquiry types used by the contact page, CTAs and the mailto form. */

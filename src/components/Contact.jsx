@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { contactInfo, enquiryTypes, mailtoFor } from '../data/siteData'
 import { useLocation } from '../lib/router'
-import { SocialLinks } from './Footer'
 import Button from './Button'
 import Icon, { IconTile } from './Icon'
 
@@ -161,6 +160,20 @@ export function ContactDetails() {
             </span>
           </a>
         </li>
+        {contactInfo.youtube && (
+          <li>
+            <a href={contactInfo.youtube} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 text-text-secondary hover:text-white">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-accent-light">
+                <Icon name="youtube" className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-xs text-text-muted">YouTube</span>
+                <span className="text-sm font-medium">@suchismita-abhigyaailab</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          </li>
+        )}
         <li>
           <a href={`tel:${contactInfo.phone.replace(/-/g, '')}`} className="group flex items-center gap-3 text-text-secondary hover:text-white">
             <IconTile name="phone" size="sm" />
@@ -171,7 +184,6 @@ export function ContactDetails() {
           </a>
         </li>
       </ul>
-      {contactInfo.youtube && <SocialLinks className="mt-6" />}
     </div>
   )
 }

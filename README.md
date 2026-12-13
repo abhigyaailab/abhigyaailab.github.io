@@ -83,7 +83,7 @@ values that still need to be supplied or confirmed.
 - **Testimonials:** add genuine testimonials to `testimonials`; the section stays
   hidden while the array is empty.
 - **Founder photo:** put an approved image in `public/` and set `founder.photo`.
-- **YouTube:** set `contactInfo.youtube` to show it in the footer and contact page.
+- **Social links:** `contactInfo.linkedin`, `github` and `youtube` drive the footer icons.
 
 ## License
 
